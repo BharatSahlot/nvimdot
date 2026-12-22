@@ -46,4 +46,5 @@ vim.pack.add({
 
 	-- ai
 	gh('coder/claudecode.nvim'),
+	{ src = gh('olimorris/codecompanion.nvim'), version = vim.version.range('^20.0.0') },
 })

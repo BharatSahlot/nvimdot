@@ -22,6 +22,24 @@ vim.api.nvim_create_autocmd('FileType', {
 	end,
 })
 
+-- Floating chat + inline diffs, for asking about code while writing it. Talks to
+-- Claude Code through `claude-agent-acp` (npm i -g @agentclientprotocol/claude-agent-acp).
+-- Separate from the claudecode.nvim session above.
+require('codecompanion').setup({
+	interactions = {
+		chat = { adapter = 'claude_code' },
+		inline = { adapter = 'claude_code' },
+	},
+	display = {
+		chat = { window = { layout = 'float', width = 0.7, height = 0.8, border = 'rounded' } },
+	},
+})
+
+map('n', '<leader>aq', '<cmd>CodeCompanionChat Toggle<CR>', { desc = 'Toggle Claude chat' })
+map('x', '<leader>aq', '<cmd>CodeCompanionChat Add<CR>', { desc = 'Add selection to Claude chat' })
+-- `:` rather than <cmd> so visual mode passes the selected range
+map({ 'n', 'x' }, '<leader>ae', ':CodeCompanion<CR>', { silent = true, desc = 'Ask Claude to edit (inline diff)' })
+
 -- Pick up edits made outside nvim (Claude in another tmux pane, git, builds)
 vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
 	callback = function()
