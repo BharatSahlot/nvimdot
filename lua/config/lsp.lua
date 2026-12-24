@@ -2,6 +2,14 @@ local map = vim.keymap.set
 
 require('mason').setup()
 require('mason-lspconfig').setup()
+
+-- Installed with rustup (`rustup component add rust-analyzer`) so it matches the
+-- compiler. mason-lspconfig only enables mason servers, so enable it by hand.
+vim.lsp.config('rust_analyzer', {
+	settings = { ['rust-analyzer'] = { check = { command = 'clippy' } } },
+})
+vim.lsp.enable('rust_analyzer')
+
 require('blink.cmp').setup({
 	keymap = { preset = 'enter' },
 })
