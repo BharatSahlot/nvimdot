@@ -26,9 +26,23 @@ vim.api.nvim_create_autocmd('FileType', {
 -- Claude Code through `claude-agent-acp` (npm i -g @agentclientprotocol/claude-agent-acp).
 -- Separate from the claudecode.nvim session above.
 require('codecompanion').setup({
+	adapters = {
+		acp = {
+			-- Haiku at low effort: faster and cheaper for small inline edits
+			claude_haiku = function()
+				return require('codecompanion.adapters').extend('claude_code', {
+					name = 'claude_haiku',
+					formatted_name = 'Claude Haiku',
+					defaults = {
+						session_config_options = { model = 'haiku', thought_level = 'low' },
+					},
+				})
+			end,
+		},
+	},
 	interactions = {
 		chat = { adapter = 'claude_code' },
-		inline = { adapter = 'claude_code' },
+		inline = { adapter = 'claude_haiku' },
 	},
 	display = {
 		chat = { window = { layout = 'float', width = 0.7, height = 0.8, border = 'rounded' } },

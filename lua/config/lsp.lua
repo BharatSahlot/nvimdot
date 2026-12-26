@@ -10,6 +10,16 @@ vim.lsp.config('rust_analyzer', {
 })
 vim.lsp.enable('rust_analyzer')
 
+-- Format Rust files with rustfmt (through rust-analyzer) on save.
+-- `:noautocmd w` saves without formatting.
+vim.api.nvim_create_autocmd('BufWritePre', {
+	group = vim.api.nvim_create_augroup('rust_format_on_save', { clear = true }),
+	pattern = '*.rs',
+	callback = function(args)
+		vim.lsp.buf.format({ bufnr = args.buf, name = 'rust_analyzer', timeout_ms = 2000 })
+	end,
+})
+
 require('blink.cmp').setup({
 	keymap = { preset = 'enter' },
 })
