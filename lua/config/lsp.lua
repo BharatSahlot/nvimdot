@@ -4,11 +4,16 @@ require('mason').setup()
 require('mason-lspconfig').setup()
 
 -- Installed with rustup (`rustup component add rust-analyzer`) so it matches the
--- compiler. mason-lspconfig only enables mason servers, so enable it by hand.
-vim.lsp.config('rust_analyzer', {
-	settings = { ['rust-analyzer'] = { check = { command = 'clippy' } } },
-})
-vim.lsp.enable('rust_analyzer')
+-- compiler. rustaceanvim starts it (don't vim.lsp.enable it too, or two copies run);
+-- it also provides the neotest adapter used in tests.lua.
+vim.g.rustaceanvim = {
+	tools = {
+		on_initialized = function(_, client_id) require('config.tests').on_rust_ready(client_id) end,
+	},
+	server = {
+		default_settings = { ['rust-analyzer'] = { check = { command = 'clippy' } } },
+	},
+}
 
 -- Format Rust files with rustfmt (through rust-analyzer) on save.
 -- `:noautocmd w` saves without formatting.
@@ -16,7 +21,7 @@ vim.api.nvim_create_autocmd('BufWritePre', {
 	group = vim.api.nvim_create_augroup('rust_format_on_save', { clear = true }),
 	pattern = '*.rs',
 	callback = function(args)
-		vim.lsp.buf.format({ bufnr = args.buf, name = 'rust_analyzer', timeout_ms = 2000 })
+		vim.lsp.buf.format({ bufnr = args.buf, name = 'rust-analyzer', timeout_ms = 2000 })
 	end,
 })
 

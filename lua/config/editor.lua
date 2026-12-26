@@ -59,6 +59,8 @@ map('n', '<leader>?', '<cmd>Telescope keymaps<CR>', { desc = 'Search keymaps' })
 
 require('gitsigns').setup({ current_line_blame = true, sign_priority = 20 })
 require('diffview').setup()
+require('neogit').setup()
+map('n', '<leader>g', '<cmd>Neogit<CR>', { desc = 'Git (stage, commit, push)' })
 
 -- Misc ------------------------------------------------------------------------
 
@@ -88,6 +90,7 @@ miniclue.setup({
 		{ mode = 'x', keys = '<Leader>c', desc = '+C++' },
 		{ mode = 'n', keys = '<Leader>d', desc = '+Diagnostics' },
 		{ mode = 'n', keys = '<Leader>f', desc = '+Find' },
+		{ mode = 'n', keys = '<Leader>t', desc = '+Tests' },
 		{ mode = 'n', keys = 'gr', desc = '+LSP' },
 		miniclue.gen_clues.g(),
 		miniclue.gen_clues.square_brackets(),

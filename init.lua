@@ -12,4 +12,5 @@ require('config.plugins')  -- vim.pack list + build hooks
 require('config.ui')       -- colorscheme, statusline, winbar, animations
 require('config.editor')   -- files, pickers, git, keymap hints
 require('config.lsp')      -- LSP, diagnostics, C++ helpers
+require('config.tests')    -- test runner and results panel
 require('config.claude')   -- Claude Code integration, external-change reload

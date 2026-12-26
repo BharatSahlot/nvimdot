@@ -29,6 +29,7 @@ vim.pack.add({
 	gh('nvim-telescope/telescope.nvim'),
 	gh('lewis6991/gitsigns.nvim'),
 	gh('sindrets/diffview.nvim'),
+	gh('NeogitOrg/neogit'),
 	gh('error311/wayfinder.nvim'),
 	gh('zeioth/garbage-day.nvim'),
 
@@ -43,6 +44,11 @@ vim.pack.add({
 	gh('DNLHC/glance.nvim'),
 	gh('rachartier/tiny-inline-diagnostic.nvim'),
 	gh('p00f/clangd_extensions.nvim'),
+	gh('mrcjkb/rustaceanvim'),
+
+	-- tests
+	gh('nvim-neotest/nvim-nio'),
+	gh('nvim-neotest/neotest'),
 
 	-- ai
 	gh('coder/claudecode.nvim'),
